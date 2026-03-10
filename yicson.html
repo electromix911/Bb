@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Feliz Día de la Mujer Esme</title>
+
+<style>
+
+body{
+margin:0;
+padding:0;
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg,#ff6a88,#ff99ac);
+height:100vh;
+overflow:hidden;
+text-align:center;
+color:white;
+}
+
+/* contenedor principal */
+.container{
+position:relative;
+z-index:2;
+margin-top:40px;
+animation: aparecer 2s ease;
+}
+
+/* titulo */
+h1{
+font-size:40px;
+margin-bottom:15px;
+}
+
+/* foto */
+img{
+width:260px;
+height:260px;
+border-radius:50%;
+object-fit:cover;
+border:6px solid white;
+box-shadow:0 0 25px rgba(255,255,255,0.8);
+animation: brillo 3s infinite alternate;
+}
+
+/* texto */
+p{
+font-size:22px;
+width:80%;
+margin:auto;
+margin-top:20px;
+}
+
+/* corazon */
+.heart{
+font-size:45px;
+margin-top:20px;
+animation: latido 1s infinite;
+}
+
+/* boton */
+button{
+margin-top:25px;
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:25px;
+background:white;
+color:#ff4f81;
+cursor:pointer;
+font-weight:bold;
+}
+
+/* mensaje oculto */
+#mensaje{
+display:none;
+margin-top:20px;
+font-size:22px;
+}
+
+/* animaciones */
+
+@keyframes aparecer{
+from{opacity:0; transform:translateY(-30px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes latido{
+0%{transform:scale(1);}
+50%{transform:scale(1.3);}
+100%{transform:scale(1);}
+}
+
+@keyframes brillo{
+from{box-shadow:0 0 15px white;}
+to{box-shadow:0 0 40px white;}
+}
+
+/* flores cayendo */
+
+.flower{
+position:absolute;
+top:-50px;
+font-size:25px;
+animation: caer linear infinite;
+}
+
+@keyframes caer{
+0%{
+transform:translateY(-50px);
+opacity:1;
+}
+100%{
+transform:translateY(100vh);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🌸 Feliz Día de la Mujer 🌸</h1>
+
+<img src="Esme.jpg" alt="Esme">
+
+<p>
+Me gusta como eres… divertida, un poco loca, alegre  
+y con esa forma tan especial de ver la vida.
+</p>
+
+<p>
+Eres una gran mujer con sueños grandes.
+</p>
+
+<p>
+✨ Feliz día Esme ✨  
+<br>
+🌷 A una gran mujer y futura ingeniera 🌷
+</p>
+
+<button onclick="mostrarMensaje()">Abrir mensaje 💌</button>
+
+<div id="mensaje">
+❤️ Gracias por ser como eres, nunca cambies. ❤️
+</div>
+
+<div class="heart">❤️</div>
+
+</div>
+
+<script>
+
+/* flores cayendo */
+
+for(let i=0;i<30;i++){
+
+let flower=document.createElement("div");
+
+flower.className="flower";
+
+flower.innerHTML="🌸";
+
+flower.style.left=Math.random()*100+"vw";
+
+flower.style.animationDuration=(5+Math.random()*5)+"s";
+
+flower.style.fontSize=(20+Math.random()*20)+"px";
+
+document.body.appendChild(flower);
+
+}
+
+/* mostrar mensaje */
+
+function mostrarMensaje(){
+document.getElementById("mensaje").style.display="block";
+}
+
+</script>
+
+</body>
+</html>
